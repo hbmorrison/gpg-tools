@@ -1,0 +1,11 @@
+[Unit]
+Description=Relay gpg4win scdaemon socket to WSL
+Requires=relay-scdaemon.socket
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/npiperelay.exe -ep -ei -s -a 'C:/Users/%u/AppData/Local/gnupg/S.keyboxd'
+StandardInput=socket
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=Relay gpg4win keyboxd socket to WSL
+Requires=relay-keyboxd.socket
+
+[Service]
+Type=simple
+ExecStartPre=-%h/.local/bin/gpgconf.exe --launch keyboxd
+ExecStart=%h/.local/bin/npiperelay.exe -ep -ei -s -a 'C:/Users/%u/AppData/Local/gnupg/S.keyboxd'
+StandardInput=socket
+
+[Install]
+WantedBy=default.target
